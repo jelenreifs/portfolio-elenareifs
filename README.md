@@ -13,7 +13,8 @@ portfolio-elena-reifs/
 ├── data/projects.js      Lista de proyectos (se genera desde Notion)
 ├── scripts/sync-notion.mjs   Script que descarga los proyectos de Notion (opción local)
 ├── supabase/functions/notion-projects/index.ts   Función que lee Notion con el token guardado en Supabase
-├── img/                  Fotos y mockups (vacía de momento)
+├── img/                  elena.jpg y proyecto.jpg (portada); img/proyectos/<slug>.jpg (fichas)
+├── CLAUDE.md             Guía de estilo e instrucciones para Claude en VS Code
 ├── .env.example          Plantilla para tu clave de Notion
 └── .gitignore
 ```

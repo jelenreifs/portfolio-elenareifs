@@ -1,6 +1,6 @@
 // Lógica del portfolio: filtros, buscador, fichas y copiar email
 {
-const CATS={"Product Management & Tech Lead":{c:"#8c7b6b",k:"Producto y Tech Lead",dark:1},"UX/UI Lead & Design Systems":{c:"#d9cdbd",k:"UX/UI y Design Systems"},"Research & Strategy":{c:"#c4c6bf",k:"Research y estrategia"},"Branding & Papelería":{c:"#4a4742",k:"Branding y papelería",dark:1}};
+const CATS={"Product Management & Tech Lead":{c:"#d9d3cb",k:"Producto y Tech Lead"},"UX/UI Lead & Design Systems":{c:"#e4e4e4",k:"UX/UI y Design Systems"},"Research & Strategy":{c:"#cfd3d6",k:"Research y estrategia"},"Branding & Papelería":{c:"#e8e2d8",k:"Branding y papelería"}};
 const toP=rows=>rows.map(a=>({t:a[0],cat:a[1],cli:a[2],rol:a[3],st:a[4].split(",").map(s=>s.trim()).filter(Boolean),y:a[5],f:a[6],d:a[7]}));
 // Copia local (data/projects.js): se muestra al instante y sirve de respaldo
 const local=window.PROJECTS_RAW||[];
@@ -8,10 +8,12 @@ const localDesc=Object.fromEntries(local.map(r=>[r[0],r[7]]));
 let P=toP(local);P.sort((a,b)=>b.f-a.f);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ini=t=>t.replace(/[—(].*$/,"").split(/[\s\/&]+/).filter(w=>/^[A-ZÁÉÍÓÚÑ]/.test(w)).slice(0,2).map(w=>w[0]).join("");
-const art=(p)=>{const k=CATS[p.cat],c=k.c;let s=0;for(const ch of p.t)s=(s*31+ch.charCodeAt(0))%2147483647;s=s||7;const r=()=>(s=s*16807%2147483647)/2147483647;
-const fg=k.dark?"#fff":"#2b2a28";let sh="";
-for(let i=0;i<3;i++){const w=70+r()*130,h=60+r()*100,x=r()*(320-w),y=r()*(200-h);sh+=`<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="${fg}" fill-opacity="${(.05+r()*.09).toFixed(2)}"/>`}
-return `<svg class="art" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="${c}"/>${sh}<line x1="24" y1="150" x2="64" y2="150" stroke="${fg}" stroke-opacity=".6"/><text x="24" y="178" font-family="Cormorant Garamond,serif" font-size="46" letter-spacing="4" fill="${fg}">${esc(ini(p.t))}</text></svg>`};
+// Imagen de la ficha: si existe img/proyectos/<slug>.jpg se usa; si no, composición gris editorial
+const slug=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const art=(p)=>{const c=CATS[p.cat].c;let s=0;for(const ch of p.t)s=(s*31+ch.charCodeAt(0))%2147483647;s=s||7;const r=()=>(s=s*16807%2147483647)/2147483647;
+const x=20+r()*120,w=120+r()*60;
+const svg=`<svg class="art" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="240" fill="#f3f3f3"/><rect x="${x.toFixed(0)}" y="24" width="${w.toFixed(0)}" height="192" fill="${c}"/><text x="24" y="214" font-family="Montserrat,sans-serif" font-weight="800" font-size="64" fill="#111">${esc(ini(p.t))}</text></svg>`;
+return `<div class="artw">${svg}<img src="img/proyectos/${slug(p.t)}.jpg" alt="" loading="lazy" onerror="this.remove()"></div>`};
 let cur="all",q="";
 const chips=document.getElementById("chips"),grid=document.getElementById("grid");
 const drawChips=()=>{const all=[["all","Todos",P.length],...Object.keys(CATS).map(k=>[k,CATS[k].k,P.filter(p=>p.cat===k).length])];
