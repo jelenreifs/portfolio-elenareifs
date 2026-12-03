@@ -2,7 +2,7 @@
 {
 document.documentElement.classList.add("js");
 // c = color de la tarjeta y del gráfico; k = nombre corto
-const CATS={"Product Management & Tech Lead":{c:"#8f9a86",k:"Producto y Tech Lead"},"UX/UI Lead & Design Systems":{c:"#d9d4c9",k:"UX/UI y Design Systems"},"Research & Strategy":{c:"#ece7d3",k:"Research y estrategia"},"Branding & Papelería":{c:"#bcc3b4",k:"Branding y papelería"}};
+const CATS={"Product Management & Tech Lead":{c:"#8f9a86",k:"Producto y Tech Lead"},"UX/UI Lead & Design Systems":{c:"#d9d4c9",k:"UX/UI y Design Systems"},"Research & Strategy":{c:"#ece7d3",k:"Research y estrategia"},"Branding & Papelería":{c:"#bcc3b4",k:"Branding y papelería"},"UX/UI Lead & Design Systems & Full Stack Developer":{c:"#d9d4c9",k:"UX/UI, Design Systems y Full Stack"}};
 // Fila de Notion: [Proyecto, Categoría, Cliente, Rol, Stack, Año, Destacado, Descripción, Resultados?]
 // Resultados (opcional): [["Etiqueta", 27], ...] con porcentajes; si no hay, la ficha no muestra el bloque.
 const toP=rows=>rows.map(a=>({t:a[0],cat:a[1],cli:a[2],rol:a[3],st:a[4].split(",").map(s=>s.trim()).filter(Boolean),y:a[5],f:a[6],d:a[7],res:Array.isArray(a[8])?a[8]:[]}));

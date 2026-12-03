@@ -1,6 +1,6 @@
 // Lógica del portfolio: filtros, buscador, fichas y copiar email
 {
-const CATS={"Product Management & Tech Lead":{c:"#d9d3cb",k:"Producto y Tech Lead"},"UX/UI Lead & Design Systems":{c:"#e4e4e4",k:"UX/UI y Design Systems"},"Research & Strategy":{c:"#cfd3d6",k:"Research y estrategia"},"Branding & Papelería":{c:"#e8e2d8",k:"Branding y papelería"}};
+const CATS={"Product Management & Tech Lead":{c:"#d9d3cb",k:"Producto y Tech Lead"},"UX/UI Lead & Design Systems":{c:"#e4e4e4",k:"UX/UI y Design Systems"},"Research & Strategy":{c:"#cfd3d6",k:"Research y estrategia"},"Branding & Papelería":{c:"#e8e2d8",k:"Branding y papelería"},"UX/UI Lead & Design Systems & Full Stack Developer":{c:"#dcdcdc",k:"UX/UI, Design Systems y Full Stack"}};
 const toP=rows=>rows.map(a=>({t:a[0],cat:a[1],cli:a[2],rol:a[3],st:a[4].split(",").map(s=>s.trim()).filter(Boolean),y:a[5],f:a[6],d:a[7]}));
 // Copia local (data/projects.js): se muestra al instante y sirve de respaldo
 const local=window.PROJECTS_RAW||[];
@@ -24,7 +24,7 @@ chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)retur
 document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();draw()});
 const dlg=document.getElementById("dlg");
 grid.addEventListener("click",e=>{const b=e.target.closest(".pc");if(!b)return;const p=P[+b.dataset.i];
-document.getElementById("dart").innerHTML=art(p);document.getElementById("dc").textContent=CATS[p.cat].k;document.getElementById("dt").textContent=p.t;document.getElementById("dd").textContent=p.d;
+document.getElementById("dart").innerHTML=(window.carrusel&&window.carrusel(p.t))||art(p);document.getElementById("dc").textContent=CATS[p.cat].k;document.getElementById("dt").textContent=p.t;document.getElementById("dd").textContent=p.d;
 document.getElementById("dl").innerHTML=`<dt>Cliente</dt><dd>${esc(p.cli)}</dd><dt>Rol</dt><dd>${esc(p.rol)}</dd>${p.y?`<dt>Periodo</dt><dd>${esc(p.y)}</dd>`:""}<dt>Stack</dt><dd class="tags">${p.st.map(s=>`<span>${esc(s)}</span>`).join("")}</dd>`;
 if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")});
 document.getElementById("dx").addEventListener("click",()=>dlg.close());
