@@ -140,9 +140,12 @@ h3{font-size:15px;font-weight:700;line-height:1.35}
 .sync{font-size:12px;color:var(--soft);margin-top:40px}
 
 /* Ficha de proyecto (ventana) */
-dialog{border:0;padding:0;max-width:min(680px,calc(100vw - 32px));width:100%;background:var(--bg);color:var(--ink)}
+dialog{border:0;padding:0;max-width:min(1100px,calc(100vw - 32px));width:100%;max-height:calc(100dvh - 32px);overflow:auto;background:var(--bg);color:var(--ink)}
+dialog[open]{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){dialog[open]{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
 dialog::backdrop{background:rgba(0,0,0,.55)}
-.dm{padding:28px 32px 32px}
+.dm{padding:28px 32px 32px;align-self:start}
+#dc{display:block;font-size:18px;font-weight:300;text-transform:none;letter-spacing:0;color:var(--soft);margin-top:8px}
 .dm h3{font-weight:var(--heavy);text-transform:uppercase;font-size:28px;line-height:1;margin:6px 0 14px}
 .dm p{color:var(--soft)}
 .dm dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:20px 0 0;font-size:14px}
@@ -185,13 +188,18 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 footer{padding:24px max(5vw,16px);font-size:12px;color:var(--soft);display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line)}
 @media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
 
-/* Carrusel de imágenes en la ficha de proyecto */
-.car{background:var(--block)}
-.car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.car-track::-webkit-scrollbar{display:none}
-.car-track img{flex:0 0 100%;width:100%;aspect-ratio:16/10;object-fit:contain;scroll-snap-align:start}
-.car-track:focus-visible,.car-b:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
-.car-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px}
-.car-n{font-size:12px;font-weight:600;letter-spacing:.08em}
-.car-b{width:44px;height:44px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.car-track{scroll-behavior:auto}}
+/* Galería de la ficha de proyecto: imagen grande + miniaturas */
+#dart{background:var(--block);min-width:0}
+#dart .artw{aspect-ratio:4/3}
+.gal-stage{position:relative;background:var(--block)}
+.gal-main{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}
+.gal-b{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+.gal-b.prev{left:10px}.gal-b.next{right:10px}
+.gal-bar{padding:8px 12px 0}
+.gal-n{font-size:12px;font-weight:600;letter-spacing:.08em}
+.gal-th{display:flex;gap:8px;padding:8px 12px 12px;overflow-x:auto}
+.gal-t{flex:0 0 72px;height:54px;padding:0;border:0;background:var(--bg);cursor:pointer;opacity:.55;outline:1px solid var(--line);outline-offset:-1px}
+.gal-t img{display:block;width:100%;height:100%;object-fit:cover}
+.gal-t[aria-current="true"]{opacity:1;outline:2px solid var(--ink)}
+.gal-t{min-width:44px}
+.gal-b:focus-visible,.gal-t:focus-visible,.x:focus-visible{outline:2px solid var(--ink);outline-offset:2px}

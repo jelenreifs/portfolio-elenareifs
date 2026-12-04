@@ -1,11 +1,12 @@
 // Proyectos del portfolio. Lo genera scripts/sync-notion.mjs desde la base "Projects" de Notion.
 // Formato de cada fila: [Proyecto, Categoría, Cliente, Rol, Stack, Año, Destacado(1/0), Descripción, Slug, Imágenes]
 // Fotos en img/proyectos/<slug>/ (01-… es la portada; Imágenes = total de la galería)
-// Última sincronización: 4/12/2026, 20:21:52
-window.PROJECTS_SYNCED="2026-12-04T19:21:52.151Z";
+// Última sincronización: 4/12/2026, 22:31:15
+window.PROJECTS_SYNCED="2026-12-04T21:31:16.119Z";
 window.PROJECTS_RAW=[
 ["Restaurante Aitxiar","Branding & Papelería","Restaurante Aitxiar","Brand Architecture Lead","Papelería, Branding espacial, Artes finales","",1,"Branding espacial y textil: cartas de menú, mantelería, servilletas, uniformidad y tarjetas de visita.","restaurante-aitxiar",0],
 ["Iberia","Product Management & Tech Lead","Iberia","Product Manager","AWS, Product Management, Cloud Architecture, Scrum","",1,"Plataforma digital de servicios aeroportuarios. Gestión integral del producto para mejorar la experiencia del pasajero y supervisión de arquitectura cloud con foco en escalabilidad.","iberia",0],
+["SERVA Extinción","Branding & Papelería","SERVA Extinción","Brand Architecture Lead","Logotipo, Identidad corporativa, Web","2018",0,"Identidad de marca para SERVA Extinción, empresa dedicada a la extinción de la avispa velutina: logotipo, sistema de identidad corporativa y web corporativa (servaextincion.com).","serva-extincion",3],
 ["Garageo","Research & Strategy","Garageo","Product Analyst & CRO Specialist","Google Analytics, CRO","",0,"Analítica y optimización CRO: transición de prueba de concepto a MVP, North Star Metric y control de CAC/LTV.","garageo",0],
 ["Bar Geltoki","Branding & Papelería","Bar Geltoki","Brand Architecture Lead","Branding","",0,"Identidad de marca para el bar.","bar-geltoki",0],
 ["Inditex","Product Management & Tech Lead","Inditex","Product Management & Tech Lead","React, Node.js, A/B Testing, Scrum","",0,"Liderazgo técnico y estratégico en la evolución del ecosistema e-commerce: gestión de roadmap, coordinación de equipos multidisciplinares y optimización mediante A/B testing.","inditex",0],
@@ -23,7 +24,7 @@ window.PROJECTS_RAW=[
 ["Papelería Editorial & Eventos (Bodas)","Branding & Papelería","Bodas particulares","Brand Architecture Lead","Papelería editorial, Dirección de arte","",0,"Narrativa visual para invitaciones, menús y detalles personalizados, con biblioteca de estilos y dirección de arte en sesiones fotográficas.","papeleria-editorial-eventos-bodas",0],
 ["CAF","UX/UI Lead & Design Systems","CAF","UX Researcher & Designer","User Research, Interaction Design, Mobility, Industrial UX","",0,"Optimización de la experiencia ferroviaria: investigación de usuarios y diseño de interacción para servicios de movilidad industrial.","caf",0],
 ["Serikat & Erhardt — Marca Corporativa","Branding & Papelería","Serikat & Erhardt","Brand Architecture Lead","Identidad Corporativa, Señalética, Web","2014-2022",0,"Arquitectura de marca industrial desplegada en equipamiento técnico, rotulación de vehículos, indumentaria y web, con documentación sistémica de plantillas y activos.","serikat-erhardt-marca-corporativa",0],
-["Coowork","Product Design & Development","Coowork","Product Designer & Full-Stack Developer","React, Node.js, Express, MongoDB, Passport, Bootstrap, ApexCharts, Adobe Illustrator","2021–2022",0,"Investigación y auditoría UX con entrevistas en profundidad y benchmarking competitivo.","coowork",0],
+["Coowork","Product Design & Development","Coowork","Product Designer & Full-Stack Developer","React, Node.js, Express, MongoDB, Passport, Bootstrap, ApexCharts, Adobe Illustrator","2021–2022",0,"Investigación y auditoría UX con entrevistas en profundidad y benchmarking competitivo.","coowork",3],
 ["Heredad de Bacaicoa","Branding & Papelería","Heredad de Bacaicoa","Brand Architecture Lead","Branding, Packaging, Etiquetado","",0,"Branding, packaging y etiquetado.","heredad-de-bacaicoa",0],
 ["IZFE / INAEM","UX/UI Lead & Design Systems","IZFE / INAEM","UX/UI Designer","Responsive Design, Mobile First, UX Strategy, Public Sector","",0,"Interfaces responsivas para servicios públicos: análisis UX y estrategia mobile-first.","izfe-inaem",0]
 ];
