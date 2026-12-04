@@ -1,42 +1,49 @@
 // Lógica del portfolio: filtros, buscador, fichas y copiar email
 {
-const CATS={"Product Management & Tech Lead":{c:"#d9d3cb",k:"Producto y Tech Lead"},"UX/UI Lead & Design Systems":{c:"#e4e4e4",k:"UX/UI y Design Systems"},"Research & Strategy":{c:"#cfd3d6",k:"Research y estrategia"},"Branding & Papelería":{c:"#e8e2d8",k:"Branding y papelería"},"UX/UI Lead & Design Systems & Full Stack Developer":{c:"#dcdcdc",k:"UX/UI, Design Systems y Full Stack"}};
-const toP=rows=>rows.map(a=>({t:a[0],cat:a[1],cli:a[2],rol:a[3],st:a[4].split(",").map(s=>s.trim()).filter(Boolean),y:a[5],f:a[6],d:a[7]}));
+const CATS={"Product Management & Tech Lead":{c:"#d9d3cb",k:"Producto y Tech Lead"},"UX/UI Lead & Design Systems":{c:"#e4e4e4",k:"UX/UI y Design Systems"},"Research & Strategy":{c:"#cfd3d6",k:"Research y estrategia"},"Branding & Papelería":{c:"#e8e2d8",k:"Branding y papelería"},"Product Design & Development":{c:"#d3cdc4",k:"Diseño y desarrollo de producto"}};
+// Categoría desconocida: gris por defecto y su nombre tal cual (no rompe la página)
+const cat=n=>CATS[n]||{c:"#dcdcdc",k:n||"Otros"};
+const slug=t=>t.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const toP=rows=>rows.map(a=>({t:a[0],cat:a[1],cli:a[2],rol:a[3],st:a[4].split(",").map(s=>s.trim()).filter(Boolean),y:a[5],f:a[6],d:a[7],s:a[8]||slug(a[0])}));
 // Copia local (data/projects.js): se muestra al instante y sirve de respaldo
 const local=window.PROJECTS_RAW||[];
 const localDesc=Object.fromEntries(local.map(r=>[r[0],r[7]]));
-let P=toP(local);P.sort((a,b)=>b.f-a.f);
+let P=toP(local);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ini=t=>t.replace(/[—(].*$/,"").split(/[\s\/&]+/).filter(w=>/^[A-ZÁÉÍÓÚÑ]/.test(w)).slice(0,2).map(w=>w[0]).join("");
+// Fotos por proyecto: data/images.js (carpeta img/proyectos/<slug>/, 01-… es la portada)
+const IMG=window.PROJECT_IMAGES||{};
 // Imagen de la ficha: si existe img/proyectos/<slug>.jpg se usa; si no, composición gris editorial
-const slug=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const art=(p)=>{const c=CATS[p.cat].c;let s=0;for(const ch of p.t)s=(s*31+ch.charCodeAt(0))%2147483647;s=s||7;const r=()=>(s=s*16807%2147483647)/2147483647;
+const art=(p)=>{const c=cat(p.cat).c;let s=0;for(const ch of p.t)s=(s*31+ch.charCodeAt(0))%2147483647;s=s||7;const r=()=>(s=s*16807%2147483647)/2147483647;
 const x=20+r()*120,w=120+r()*60;
 const svg=`<svg class="art" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="240" fill="#f3f3f3"/><rect x="${x.toFixed(0)}" y="24" width="${w.toFixed(0)}" height="192" fill="${c}"/><text x="24" y="214" font-family="Montserrat,sans-serif" font-weight="800" font-size="64" fill="#111">${esc(ini(p.t))}</text></svg>`;
-return `<div class="artw">${svg}<img src="img/proyectos/${slug(p.t)}.jpg" alt="" loading="lazy" onerror="this.remove()"></div>`};
+return `<div class="artw">${svg}<img src="${IMG[p.s]?.length?`img/proyectos/${p.s}/${encodeURIComponent(IMG[p.s][0])}`:`img/proyectos/${p.s}.jpg`}" alt="" loading="lazy" onerror="this.remove()"></div>`};
+const fmt=iso=>{const d=new Date(iso);return isNaN(d)?"":d.toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"})};
+const syncD=fmt(window.PROJECTS_SYNCED);
+{const e=document.querySelector(".sync");if(e)e.textContent="Contenido sincronizado desde la base de datos Projects de Notion"+(syncD?" · "+syncD:"")}
 let cur="all",q="";
 const chips=document.getElementById("chips"),grid=document.getElementById("grid");
-const drawChips=()=>{const all=[["all","Todos",P.length],...Object.keys(CATS).map(k=>[k,CATS[k].k,P.filter(p=>p.cat===k).length])];
+const drawChips=()=>{const all=[["all","Todos",P.length],...[...new Set([...Object.keys(CATS),...P.map(p=>p.cat)])].filter(k=>P.some(p=>p.cat===k)).map(k=>[k,cat(k).k,P.filter(p=>p.cat===k).length])];
 chips.innerHTML=all.map(([k,l,n])=>`<button class="chip" type="button" data-k="${esc(k)}" aria-pressed="${k===cur}">${esc(l)}<small>${n}</small></button>`).join("")};
 const draw=()=>{const L=P.filter(p=>(cur==="all"||p.cat===cur)&&(!q||(p.t+" "+p.cli+" "+p.st.join(" ")+" "+p.rol).toLowerCase().includes(q)));
-grid.innerHTML=L.length?L.map(p=>`<button class="pc" type="button" data-i="${P.indexOf(p)}">${art(p)}<div class="pb"><span class="cat">${esc(CATS[p.cat].k)}${p.y?" · "+esc(p.y):""}</span><h3>${esc(p.t)}</h3><span class="role">${esc(p.rol)}</span>${p.f?'<span class="star">Destacado</span>':""}</div></button>`).join(""):'<p class="empty">No hay proyectos con ese filtro.</p>'};
+grid.innerHTML=L.length?L.map(p=>`<button class="pc" type="button" data-i="${P.indexOf(p)}">${art(p)}<div class="pb"><span class="cat">${esc(cat(p.cat).k)}${p.y?" · "+esc(p.y):""}</span><h3>${esc(p.t)}</h3><span class="role">${esc(p.rol)}</span>${p.f?'<span class="star">Destacado</span>':""}</div></button>`).join(""):'<p class="empty">No hay proyectos con ese filtro.</p>'};
 chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.k;drawChips();draw();try{localStorage.setItem("er-cat",cur)}catch(_){}});
 document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();draw()});
 const dlg=document.getElementById("dlg");
 grid.addEventListener("click",e=>{const b=e.target.closest(".pc");if(!b)return;const p=P[+b.dataset.i];
-document.getElementById("dart").innerHTML=(window.carrusel&&window.carrusel(p.t))||art(p);document.getElementById("dc").textContent=CATS[p.cat].k;document.getElementById("dt").textContent=p.t;document.getElementById("dd").textContent=p.d;
+document.getElementById("dart").innerHTML=(window.carrusel&&window.carrusel(p.t,p.s))||art(p);document.getElementById("dc").textContent=cat(p.cat).k;document.getElementById("dt").textContent=p.t;document.getElementById("dd").textContent=p.d;
 document.getElementById("dl").innerHTML=`<dt>Cliente</dt><dd>${esc(p.cli)}</dd><dt>Rol</dt><dd>${esc(p.rol)}</dd>${p.y?`<dt>Periodo</dt><dd>${esc(p.y)}</dd>`:""}<dt>Stack</dt><dd class="tags">${p.st.map(s=>`<span>${esc(s)}</span>`).join("")}</dd>`;
 if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")});
 document.getElementById("dx").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 document.getElementById("copy").addEventListener("click",async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText("jelenreifs@gmail.com");b.textContent="Email copiado"}catch(_){b.textContent="jelenreifs@gmail.com"}});
-try{const s=localStorage.getItem("er-cat");if(s&&(s==="all"||CATS[s]))cur=s}catch(_){}
+try{const s=localStorage.getItem("er-cat");if(s&&(s==="all"||P.some(p=>p.cat===s)))cur=s}catch(_){}
 drawChips();draw();
 // Datos en vivo desde Notion a través de Supabase (si hay URL configurada)
 const url=window.PORTFOLIO_CONFIG?.projectsUrl;
 if(url){fetch(url).then(r=>r.ok?r.json():Promise.reject(r.status)).then(rows=>{
 if(!Array.isArray(rows)||!rows.length)return;
-P=toP(rows.map(r=>{r=[...r];if(!r[7])r[7]=localDesc[r[0]]||"";return r}));P.sort((a,b)=>b.f-a.f);
+P=toP(rows.map(r=>{r=[...r];if(!r[7])r[7]=localDesc[r[0]]||"";return r}));
 if(cur!=="all"&&!P.some(p=>p.cat===cur))cur="all";
 drawChips();draw();
 const s=document.querySelector(".sync");if(s)s.textContent="Contenido sincronizado en directo desde Notion";

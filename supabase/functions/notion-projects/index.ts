@@ -11,6 +11,9 @@ const cors = {
 const text = (p: any) =>
   ((p?.rich_text ?? p?.title ?? []) as any[]).map((t) => t.plain_text).join("").trim();
 
+const slugify = (t: string) =>
+  t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
 
@@ -20,7 +23,7 @@ Deno.serve(async (req) => {
     return Response.json({ error: "Faltan secretos NOTION_TOKEN o NOTION_DATABASE_ID" }, { status: 500, headers: cors });
   }
 
-  const rows: unknown[] = [];
+  const rows: { order: number | null; n: number; row: unknown[] }[] = [];
   let cursor: string | undefined;
   do {
     const res = await fetch(`https://api.notion.com/v1/databases/${db}/query`, {
@@ -30,7 +33,8 @@ Deno.serve(async (req) => {
         "Notion-Version": "2022-06-28",
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(cursor ? { start_cursor: cursor } : {}),
+      body: JSON.stringify({ filter: { property: "Publicado", checkbox: { equals: true } },
+        ...(cursor ? { start_cursor: cursor } : {}) }),
     });
     if (!res.ok) {
       return Response.json({ error: "Notion respondió " + res.status }, { status: 502, headers: cors });
@@ -41,13 +45,27 @@ Deno.serve(async (req) => {
       const name = text(p["Proyecto"]);
       const cat = p["Categoría"]?.select?.name;
       if (!name || !cat) continue; // fichas sin categoría = borradores
-      rows.push([name, cat, text(p["Cliente"]), text(p["Rol"]), text(p["Stack"]), text(p["Año"]),
-        p["Destacado"]?.checkbox ? 1 : 0, text(p["Descripción"])]);
+      const order = p["Orden"]?.number;
+      rows.push({
+        order: typeof order === "number" ? order : null,
+        n: rows.length,
+        // Descripción vacía: el navegador conserva la de data/projects.js
+        row: [name, cat, text(p["Cliente"]), text(p["Rol"]), text(p["Stack"]), text(p["Año"]),
+          p["Destacado"]?.checkbox ? 1 : 0, text(p["Descripción"]),
+          text(p["Slug"]) || slugify(name), p["Imágenes"]?.number ?? 0],
+      });
     }
     cursor = json.has_more ? json.next_cursor : undefined;
   } while (cursor);
 
-  return Response.json(rows, {
+  // Primero con número en Orden (menor a mayor), luego Destacados y luego el resto
+  rows.sort((a, b) => {
+    if ((a.order !== null) !== (b.order !== null)) return a.order !== null ? -1 : 1;
+    if (a.order !== null && a.order !== b.order) return a.order! - b.order!;
+    return ((b.row[6] as number) - (a.row[6] as number)) || (a.n - b.n);
+  });
+
+  return Response.json(rows.map((r) => r.row), {
     headers: { ...cors, "Cache-Control": "public, max-age=300" }, // 5 min de caché
   });
 });
