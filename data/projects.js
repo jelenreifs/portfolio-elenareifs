@@ -1,8 +1,8 @@
 // Proyectos del portfolio. Lo genera scripts/sync-notion.mjs desde la base "Projects" de Notion.
 // Formato de cada fila: [Proyecto, Categoría, Cliente, Rol, Stack, Año, Destacado(1/0), Descripción, Slug, Imágenes]
 // Fotos en img/proyectos/<slug>/ (01-… es la portada; Imágenes = total de la galería)
-// Última sincronización: 5/12/2026, 19:36:53
-window.PROJECTS_SYNCED="2026-12-05T18:36:53.520Z";
+// Última sincronización: 5/12/2026, 20:46:58
+window.PROJECTS_SYNCED="2026-12-05T19:46:58.160Z";
 window.PROJECTS_RAW=[
 ["Restaurante Aitxiar","Branding & Papelería","Restaurante Aitxiar","Brand Architecture Lead","Identidad corporativa, Rebranding, Diseño de cartas, Papelería, Carta bilingüe, Artes finales","2016",1,"Nueva marca para el Restaurante Aitxiar, local de cocina vasca con mucha tradición en el corazón del Casco Viejo de Bilbao (menú del día, pintxos, raciones y menús para grupos), creada coincidiendo con la remodelación del local. Logotipo caligráfico en positivo y negativo, cartas de bocadillos, hamburguesas y raciones, carta en hojas por categorías en castellano e inglés, mantel, servilleta y tarjeta de visita.","restaurante-aitxiar",5],
 ["Iberia","Product Management & Tech Lead","Iberia","Product Manager","AWS, Product Management, Cloud Architecture, Scrum","",1,"Plataforma digital de servicios aeroportuarios. Gestión integral del producto para mejorar la experiencia del pasajero y supervisión de arquitectura cloud con foco en escalabilidad.","iberia",0],

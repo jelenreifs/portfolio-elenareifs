@@ -51,7 +51,8 @@ h3{font-size:15px;font-weight:700;line-height:1.35}
 .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:16px max(5vw,16px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .nav b{font-weight:var(--heavy);font-size:15px;text-transform:uppercase;margin-right:auto}
-.nav b span{font-weight:var(--thin);text-transform:lowercase}
+.nav b span{font-weight:var(--thin);text-transform:lowercase;display:inline-block}
+.nav b span::first-letter{text-transform:uppercase}
 .nav nav{display:flex;gap:4px 26px;flex-wrap:wrap}
 .nav nav a{text-decoration:none;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:6px 0}
 .nav nav a:hover{text-decoration:underline;text-underline-offset:6px}
@@ -77,8 +78,8 @@ h3{font-size:15px;font-weight:700;line-height:1.35}
 .collage::before{content:"";position:absolute;inset:0 18% 0 0;background:var(--block)}
 .ph{position:absolute;background:var(--block2) center/cover no-repeat;display:grid;place-items:center;overflow:hidden}
 .ph em{font-style:normal;font-weight:var(--thin);font-size:clamp(40px,6vw,80px);color:color-mix(in srgb,var(--ink) 25%,transparent)}
-.ph.big{inset:10% 0 10% 30%;background-image:url(../img/elena.jpg),linear-gradient(160deg,#d9d3cb,#a9a097)}
-.ph.small{left:6%;bottom:4%;width:30%;aspect-ratio:3/4;background-image:url(../img/proyecto.jpg),linear-gradient(160deg,#cfc8be,#8f877d);box-shadow:0 0 0 8px var(--bg)}
+.ph.big{inset:10% 0 10% 30%;background-image:url(../img/portada/portada-grande-C.webp);background-size:cover;background-position:center}
+.ph.small{left:6%;bottom:4%;width:30%;aspect-ratio:3/4;background-image:url(../img/portada/portada-pequena-B.webp);background-size:cover;background-position:center;box-shadow:0 0 0 8px var(--bg)}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.collage{max-width:460px}}
 
 /* ---------- 6. Cifras ---------- */
