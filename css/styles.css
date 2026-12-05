@@ -142,17 +142,20 @@ h3{font-size:15px;font-weight:700;line-height:1.35}
 /* Ficha de proyecto (ventana) */
 dialog{border:0;padding:0;max-width:min(1100px,calc(100vw - 32px));width:100%;max-height:calc(100dvh - 32px);overflow:auto;background:var(--bg);color:var(--ink)}
 dialog[open]{display:grid;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){dialog[open]{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+@media(min-width:860px){dialog[open]{grid-template-columns:minmax(0,3fr) minmax(0,2fr);height:min(88vh,860px);overflow:hidden}}
 dialog::backdrop{background:rgba(0,0,0,.55)}
-.dm{padding:28px 32px 32px;align-self:start}
+.dm{padding:28px 32px 32px;position:relative;display:flex;flex-direction:column;min-width:0;min-height:0}
+.dm #dc,.dm h3{padding-right:56px}
+@media(min-width:860px){.dm{height:100%}#dd{flex:0 1 auto;min-height:0;overflow-y:auto}}
 #dc{display:block;font-size:18px;font-weight:300;text-transform:none;letter-spacing:0;color:var(--soft);margin-top:8px}
 .dm h3{font-weight:var(--heavy);text-transform:uppercase;font-size:28px;line-height:1;margin:6px 0 14px}
 .dm p{color:var(--soft)}
 .dm dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:20px 0 0;font-size:14px}
 .dm dt{font-weight:700}.dm dd{margin:0}
+@media(min-width:860px){.dm dl{margin-top:auto;flex:none;border-top:1px solid var(--line);padding-top:24px}}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{background:var(--block);padding:3px 10px;font-size:12px}
-.x{float:right;width:44px;height:44px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.x{position:absolute;top:16px;right:16px;width:44px;height:44px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
 
 /* ---------- 11. Experiencia y formación ---------- */
 .exp .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,5vw,64px)}
@@ -203,3 +206,12 @@ footer{padding:24px max(5vw,16px);font-size:12px;color:var(--soft);display:flex;
 .gal-t[aria-current="true"]{opacity:1;outline:2px solid var(--ink)}
 .gal-t{min-width:44px}
 .gal-b:focus-visible,.gal-t:focus-visible,.x:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* Ficha en escritorio: la imagen ocupa todo el alto; miniaturas y contador pegados abajo */
+@media(min-width:860px){
+#dart{display:flex;flex-direction:column;min-height:0;height:100%}
+#dart .artw{aspect-ratio:auto;flex:1;min-height:0}
+#dart .gal{display:flex;flex-direction:column;height:100%;min-height:0}
+#dart .gal-stage{flex:1;min-height:0}
+#dart .gal-main{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
+#dart .gal-bar,#dart .gal-th{flex:none}
+}
