@@ -13,16 +13,47 @@ window.PROJECT_IMAGES={
   "04-carta-qr-movil.webp",
   "05-carta-exterior.webp"
  ],
+ "casa-gallega-larraiz": [
+  "01-larraiz-plan.webp",
+  "02-punto-de-partida.webp",
+  "03-mercado-y-presencia-digital.webp",
+  "04-plan-de-medios.webp"
+ ],
  "coowork": [
   "01-responsive.webp",
   "02-login.webp",
   "03-inicio.webp"
+ ],
+ "drim-juguetes": [
+  "01-drim-customer-journey.webp",
+  "02-analisis.webp",
+  "03-empatia-y-buyer-persona.webp",
+  "04-customer-journey.webp"
+ ],
+ "egia-adi-revolution": [
+  "01-egia-bmc.webp",
+  "02-publicos-y-cliente-ideal.webp",
+  "03-competencia-y-dafo.webp",
+  "04-propuesta-de-producto.webp"
+ ],
+ "equipamientos-sanitarios-bilbao": [
+  "01-agile-portada.webp",
+  "02-modelo-de-negocio.webp",
+  "03-backlog-y-roles.webp",
+  "04-ejecucion-y-metricas.webp"
  ],
  "eskina-kasko": [
   "01-logotipo.webp",
   "02-mari-domingi.webp",
   "03-ruta-del-pintxo.webp",
   "04-carteleria.webp"
+ ],
+ "garageo": [
+  "01-garageo-app.webp",
+  "02-problema-y-oportunidad.webp",
+  "03-solucion-y-modelo.webp",
+  "04-go-to-market-y-metricas.webp",
+  "05-prototipo-flujo.webp"
  ],
  "global-vertical": [
   "01-logotipo.webp",
@@ -36,6 +67,19 @@ window.PROJECT_IMAGES={
   "03-contraetiquetas-informacion-legal.webp",
   "04-etiqueta-contraetiqueta-blanco.webp",
   "05-mockup-gama-botellas.webp"
+ ],
+ "itp-aero": [
+  "01-itp-aero-web.webp",
+  "02-contexto-y-buyer.webp",
+  "03-estrategia-full-funnel.webp",
+  "04-web-y-cro.webp",
+  "05-plan-y-presupuesto.webp"
+ ],
+ "katumeet-coliving": [
+  "01-katumeet-prototipos.webp",
+  "02-empatia.webp",
+  "03-definicion-e-ideacion.webp",
+  "04-prototipado-y-testeo.webp"
  ],
  "lectura-facil-navarra": [
   "01-logotipo.webp",
