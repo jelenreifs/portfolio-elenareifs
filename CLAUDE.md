@@ -4,7 +4,7 @@ Web estática de una página (HTML + CSS + JS, sin frameworks). Idioma del conte
 Se prueba en local con Servez y se publica en GitHub Pages. No añadas dependencias ni build.
 
 ## Estructura
-- `index.html`: secciones en este orden: hero, cifras, sobre mí, lo que aporto, cómo trabajo, proyectos, experiencia/formación, contacto, pie.
+- `index.html`: secciones en este orden: hero, sobre mí, lo que aporto, cifras, cómo trabajo, proyectos, experiencia/formación, contacto, pie.
 - `css/styles.css`: todos los estilos. Organizado en bloques numerados (1. Variables … 12. Contacto).
 - `js/main.js`: filtros, buscador, fichas de proyecto. `js/config.js`: URL de la función de Supabase.
 - `data/projects.js`: proyectos (generado desde Notion; no editar a mano salvo para pruebas).

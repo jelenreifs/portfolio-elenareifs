@@ -1,7 +1,7 @@
 // Contenido fijo de la web. Lo genera scripts/sync-notion.mjs desde las bases "Textos web", "Experiencia" y "Formación" de Notion.
-// Última sincronización: 6/12/2026, 10:39:58
+// Última sincronización: 6/12/2026, 12:19:49
 window.CONTENT={
- "sincronizado": "2026-12-06T09:39:58.924Z",
+ "sincronizado": "2026-12-06T11:19:49.311Z",
  "textos": {
   "aporto.intro": "Orquesto el equilibrio entre la viabilidad técnica, la necesidad del usuario y el objetivo de negocio.",
   "trabajo.intro": "Un proceso que lleva una idea desde la auditoría inicial hasta un producto medido y en mejora continua.",
@@ -13,12 +13,14 @@ window.CONTENT={
   "busco.rol": "Product Management, UX/UI Lead, Technical Lead o consultoría de implantación de IA",
   "sobre.subtitulo": "Puente entre negocio, diseño e ingeniería",
   "hero.disponible": "Disponible · Bilbao, remoto o híbrido",
+  "clientes.titulo": "Clientes con los que he trabajado",
   "aporto.2": "Desarrollo front-end real para un puente auténtico entre negocio e ingeniería.",
   "trabajo.2": "Entrevistas, encuestas y auditorías UX para validar hipótesis con datos cualitativos y cuantitativos.",
   "contacto.texto": "Busco proyectos donde el diseño y la tecnología se unan para tener un impacto real en el negocio y en las personas.",
   "sobre.p1": "Soy diseñadora UX/UI y de producto, con base en Bellas Artes: entiendo el color, la composición y la tipografía como herramientas de comunicación estratégica, y la marca como la suma de cada interacción que alguien tiene con un producto.",
   "hero.rol": "Tech Lead · UX/UI & Digital Branding Lead · Product Manager",
   "busco.equipo": "Con foco en accesibilidad y calidad de producto",
+  "clientes": "Aena, Inditex, Cellnex, Iberia, CAF, Iberdrola, Gobierno Vasco, Puerto de Bilbao, Diputación Foral de Bizkaia, Diputación Foral de Gipuzkoa, AEMPS, AESA, Tubos Reunidos, IMQ",
   "contacto.email": "jelenreifs@gmail.com",
   "aporto.3": "Investigación centrada en las personas, usabilidad exigente y cumplimiento WCAG.",
   "trabajo.3": "Un sistema de diseño coherente entre soportes impresos y digitales, con arquitectura de información clara.",

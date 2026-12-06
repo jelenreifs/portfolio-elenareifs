@@ -1,6 +1,6 @@
 // Lógica del portfolio: filtros, buscador, fichas y copiar email
 {
-const CATS={"Product Management & Tech Lead":{c:"#d9d3cb",k:"Producto y Tech Lead"},"UX/UI Lead & Design Systems":{c:"#e4e4e4",k:"UX/UI y Design Systems"},"Research & Strategy":{c:"#cfd3d6",k:"Research y estrategia"},"Branding & Papelería":{c:"#e8e2d8",k:"Branding y papelería"},"Product Design & Development":{c:"#d3cdc4",k:"Diseño y desarrollo de producto"}};
+const CATS={"Technical Lead y producto":{c:"#d9d3cb",k:"Technical Lead y producto"},"UX/UI y accesibilidad":{c:"#e4e4e4",k:"UX/UI y accesibilidad"},"Agile · Research y CX":{c:"#cfd3d6",k:"Agile, research y CX"},"Marketing digital":{c:"#d3cdc4",k:"Marketing digital"},"Branding y diseño gráfico":{c:"#e8e2d8",k:"Branding y diseño gráfico"}};
 // Categoría desconocida: gris por defecto y su nombre tal cual (no rompe la página)
 const cat=n=>CATS[n]||{c:"#dcdcdc",k:n||"Otros"};
 const slug=t=>t.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -21,14 +21,15 @@ return `<div class="artw">${svg}<img src="${IMG[p.s]?.length?`img/proyectos/${p.
 const fmt=iso=>{const d=new Date(iso);return isNaN(d)?"":d.toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"})};
 const syncD=fmt(window.PROJECTS_SYNCED);
 {const e=document.querySelector(".sync");if(e)e.textContent="Contenido sincronizado desde la base de datos Projects de Notion"+(syncD?" · "+syncD:"")}
-let cur="all",q="";
+// Sin opción "Todos": se abre la primera categoría con proyectos, en el orden de CATS
+const cats=()=>[...new Set([...Object.keys(CATS),...P.map(p=>p.cat)])].filter(k=>P.some(p=>p.cat===k));
+let cur="",q="";
 const chips=document.getElementById("chips"),grid=document.getElementById("grid");
-const drawChips=()=>{const all=[["all","Todos",P.length],...[...new Set([...Object.keys(CATS),...P.map(p=>p.cat)])].filter(k=>P.some(p=>p.cat===k)).map(k=>[k,cat(k).k,P.filter(p=>p.cat===k).length])];
+const drawChips=()=>{const all=cats().map(k=>[k,cat(k).k,P.filter(p=>p.cat===k).length]);
 chips.innerHTML=all.map(([k,l,n])=>`<button class="chip" type="button" data-k="${esc(k)}" aria-pressed="${k===cur}">${esc(l)}<small>${n}</small></button>`).join("")};
-const draw=()=>{const L=P.filter(p=>(cur==="all"||p.cat===cur)&&(!q||(p.t+" "+p.cli+" "+p.st.join(" ")+" "+p.rol).toLowerCase().includes(q)));
+const draw=()=>{const L=P.filter(p=>p.cat===cur&&(!q||(p.t+" "+p.cli+" "+p.st.join(" ")+" "+p.rol).toLowerCase().includes(q)));
 grid.innerHTML=L.length?L.map(p=>`<button class="pc" type="button" data-i="${P.indexOf(p)}">${art(p)}<div class="pb"><span class="cat">${esc(cat(p.cat).k)}${p.y?" · "+esc(p.y):""}</span><h3>${esc(p.t)}</h3><span class="role">${esc(p.rol)}</span>${p.f?'<span class="star">Destacado</span>':""}</div></button>`).join(""):'<p class="empty">No hay proyectos con ese filtro.</p>'};
-chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.k;drawChips();draw();try{localStorage.setItem("er-cat",cur)}catch(_){}});
-document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();draw()});
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.k;drawChips();draw()});
 const dlg=document.getElementById("dlg");
 grid.addEventListener("click",e=>{const b=e.target.closest(".pc");if(!b)return;const p=P[+b.dataset.i];
 document.getElementById("dart").innerHTML=(window.carrusel&&window.carrusel(p.t,p.s))||art(p);document.getElementById("dc").textContent=cat(p.cat).k;document.getElementById("dt").textContent=p.t;document.getElementById("dd").textContent=p.d;
@@ -37,7 +38,7 @@ if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")});
 document.getElementById("dx").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 document.getElementById("copy").addEventListener("click",async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(mail);b.textContent="Email copiado"}catch(_){b.textContent=mail}});
-try{const s=localStorage.getItem("er-cat");if(s&&(s==="all"||P.some(p=>p.cat===s)))cur=s}catch(_){}
+cur=cats()[0]||"";
 drawChips();draw();
 // Contenido fijo desde Notion (data/content.js). Sin window.CONTENT se queda el HTML tal cual (respaldo)
 const C=window.CONTENT;
@@ -66,6 +67,7 @@ const grp=(n,l,t)=>l?.length?`<h3 class="grp">${esc(n)}</h3>`+l.map(x=>fj(x,t)).
 const est=[...(F["Estudios"]||[]),...(F["Titulación"]||[]).map(x=>({...x,_t:1}))];
 fill("formacion-lista",grp("Inteligencia artificial",F["Inteligencia artificial"])+(est.length?`<h3 class="grp">Estudios</h3>`+est.map(x=>fj(x,x._t?"Titulación":"")).join(""):""),":scope > .job,:scope > .grp");
 fill("certificaciones",(F["Certificación"]||[]).map(x=>{const s=[x.centro,x.horas&&hrs(x.horas),x.detalle].filter(Boolean).join(" · ");return `<li>${esc(x.titulo)}${s?`<small>${esc(s)}</small>`:""}</li>`}).join(""));
+fill("clientes",(T.clientes||"").split(",").map(s=>s.trim()).filter(Boolean).map(s=>`<li>${esc(s)}</li>`).join(""));
 fill("stack",(T.stack||"").split(",").map(s=>s.trim()).filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join(""));
 }
 // Datos en vivo desde Notion a través de Supabase (si hay URL configurada)
@@ -73,7 +75,7 @@ const url=window.PORTFOLIO_CONFIG?.projectsUrl;
 if(url){fetch(url).then(r=>r.ok?r.json():Promise.reject(r.status)).then(rows=>{
 if(!Array.isArray(rows)||!rows.length)return;
 P=toP(rows.map(r=>{r=[...r];if(!r[7])r[7]=localDesc[r[0]]||"";return r}));
-if(cur!=="all"&&!P.some(p=>p.cat===cur))cur="all";
+if(!P.some(p=>p.cat===cur))cur=cats()[0]||"";
 drawChips();draw();
 const s=document.querySelector(".sync");if(s)s.textContent="Contenido sincronizado en directo desde Notion";
 }).catch(e=>console.warn("Notion no disponible, uso data/projects.js",e))}

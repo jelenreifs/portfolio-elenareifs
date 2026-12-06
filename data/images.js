@@ -86,6 +86,34 @@ window.PROJECT_IMAGES={
   "02-evolucion-logotipo.webp",
   "03-tarjetas.webp"
  ],
+ "ntt-calidad-de-codigo-telecomunicaciones": [
+  "01-calidad-de-codigo.webp",
+  "02-mi-papel.webp"
+ ],
+ "ntt-cuadro-de-mando-rrhh": [
+  "01-cuadro-de-mando-rrhh.webp",
+  "02-mi-papel.webp",
+  "03-de-la-necesidad-al-despliegue.webp"
+ ],
+ "ntt-data-technical-lead": [
+  "01-technical-lead-ntt-data.webp",
+  "02-responsabilidades.webp",
+  "03-trayectoria.webp"
+ ],
+ "ntt-design-system-aerolinea": [
+  "01-design-system.webp",
+  "02-mi-papel.webp",
+  "03-destacados-y-ofertas.webp"
+ ],
+ "ntt-discovery-automatizacion-sap": [
+  "01-discovery-automatizacion-sap.webp",
+  "02-discovery.webp"
+ ],
+ "ntt-intranet-seguridad-aeroportuaria": [
+  "01-intranet-seguridad.webp",
+  "02-mi-papel.webp",
+  "03-del-requisito-al-despliegue.webp"
+ ],
  "restaurante-aitxiar": [
   "01-logotipo.webp",
   "02-carta-bocadillos.webp",
