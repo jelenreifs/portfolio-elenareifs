@@ -103,3 +103,91 @@ const out =
   "window.PROJECTS_RAW=[\n" + rows.map((r) => JSON.stringify(r.row)).join(",\n") + "\n];\n";
 writeFileSync(dataPath, out);
 console.log(`✔ ${rows.length} proyectos guardados en data/projects.js`);
+
+// 3) Contenido fijo (textos, experiencia, formación) desde las bases inline de la página NOTION_CONTENT_PAGE_ID
+// Si falta el ID o Notion falla, se avisa y NO se toca data/content.js
+await (async () => {
+  const pageId = process.env.NOTION_CONTENT_PAGE_ID;
+  if (!pageId) {
+    console.warn("⚠ Falta NOTION_CONTENT_PAGE_ID en .env: no se actualiza data/content.js");
+    return;
+  }
+  const api = async (path, opts = {}) => {
+    const res = await fetch(`https://api.notion.com/v1/${path}`, {
+      ...opts,
+      headers: { Authorization: `Bearer ${NOTION_TOKEN}`, "Notion-Version": "2022-06-28", "Content-Type": "application/json" },
+    });
+    if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
+    return res.json();
+  };
+  // Valor de cualquier tipo de propiedad como texto
+  const val = (p) => {
+    if (!p) return "";
+    switch (p.type) {
+      case "title": case "rich_text": return (p[p.type] || []).map((t) => t.plain_text).join("").trim();
+      case "select": return p.select?.name || "";
+      case "status": return p.status?.name || "";
+      case "multi_select": return p.multi_select.map((s) => s.name).join(", ");
+      case "number": return p.number ?? "";
+      case "formula": return p.formula?.string ?? p.formula?.number ?? "";
+      default: return "";
+    }
+  };
+  const num = (p) => (typeof p?.number === "number" ? p.number : Infinity);
+  try {
+    // Bases inline de la página, localizadas por título
+    const dbs = {};
+    let cur;
+    do {
+      const r = await api(`blocks/${pageId}/children?page_size=100${cur ? "&start_cursor=" + cur : ""}`);
+      for (const b of r.results) if (b.type === "child_database") dbs[b.child_database.title.trim()] = b.id;
+      cur = r.has_more ? r.next_cursor : undefined;
+    } while (cur);
+    const rowsOf = async (title) => {
+      if (!dbs[title]) throw new Error(`No encuentro la base "${title}" en la página`);
+      const out = [];
+      let c;
+      do {
+        const r = await api(`databases/${dbs[title]}/query`, {
+          method: "POST",
+          body: JSON.stringify({ filter: { property: "Publicado", checkbox: { equals: true } }, ...(c ? { start_cursor: c } : {}) }),
+        });
+        out.push(...r.results.map((pg) => pg.properties));
+        c = r.has_more ? r.next_cursor : undefined;
+      } while (c);
+      return out.sort((a, b) => num(a["Orden"]) - num(b["Orden"])); // sort estable: empates conservan el orden de Notion
+    };
+
+    const [webRows, expRows, formRows] = await Promise.all([rowsOf("Textos web"), rowsOf("Experiencia"), rowsOf("Formación")]);
+
+    const textos = {}, titulos = {}, cifras = [];
+    for (const p of webRows) {
+      const key = val(p["Clave"]), texto = val(p["Texto"]), titulo = val(p["Título"]);
+      if (!key) continue;
+      if (key.startsWith("cifra.")) { cifras.push({ valor: titulo, texto }); continue; }
+      if (key in textos) continue; // clave repetida: gana la primera publicada
+      textos[key] = texto;
+      if (/^(aporto|trabajo)\.\d+$/.test(key)) titulos[key] = titulo;
+    }
+    const experiencia = expRows.map((p) => ({
+      puesto: val(p["Puesto"]), empresa: val(p["Empresa"]), lugar: val(p["Lugar"]), periodo: val(p["Periodo"]),
+      logros: String(val(p["Logros"])).split(/\r?\n/).map((l) => l.replace(/^\s*[-•*]\s*/, "").trim()).filter(Boolean),
+    })).filter((e) => e.puesto);
+    const formacion = { "Inteligencia artificial": [], "Estudios": [], "Titulación": [], "Certificación": [] };
+    for (const p of formRows) {
+      const tipo = val(p["Tipo"]), titulo = val(p["Título"]);
+      if (!titulo) continue;
+      (formacion[tipo] ||= []).push({ titulo, centro: val(p["Centro"]), anio: String(val(p["Año"])), horas: String(val(p["Horas"])), estado: val(p["Estado"]), detalle: val(p["Detalle"]) });
+    }
+
+    const content = { sincronizado: new Date().toISOString(), textos, titulos, cifras, experiencia, formacion };
+    writeFileSync(join(root, "data", "content.js"),
+      "// Contenido fijo de la web. Lo genera scripts/sync-notion.mjs desde las bases \"Textos web\", \"Experiencia\" y \"Formación\" de Notion.\n" +
+      "// Última sincronización: " + new Date().toLocaleString("es-ES") + "\n" +
+      "window.CONTENT=" + JSON.stringify(content, null, 1) + ";\n");
+    const nForm = Object.values(formacion).reduce((n, l) => n + l.length, 0);
+    console.log(`✔ Contenido guardado en data/content.js (${Object.keys(textos).length} textos, ${cifras.length} cifras, ${experiencia.length} puestos, ${nForm} formaciones)`);
+  } catch (e) {
+    console.warn("⚠ No se pudo actualizar data/content.js (se conserva el anterior):", e.message);
+  }
+})();

@@ -1,8 +1,8 @@
 // Proyectos del portfolio. Lo genera scripts/sync-notion.mjs desde la base "Projects" de Notion.
 // Formato de cada fila: [Proyecto, Categoría, Cliente, Rol, Stack, Año, Destacado(1/0), Descripción, Slug, Imágenes]
 // Fotos en img/proyectos/<slug>/ (01-… es la portada; Imágenes = total de la galería)
-// Última sincronización: 5/12/2026, 22:48:31
-window.PROJECTS_SYNCED="2026-12-05T21:48:31.526Z";
+// Última sincronización: 6/12/2026, 9:28:28
+window.PROJECTS_SYNCED="2026-12-06T08:28:28.470Z";
 window.PROJECTS_RAW=[
 ["Trayectoria Serikat 2006–2020","UX/UI Lead & Design Systems","Serikat Consultoría Informática","UX/UI · Research · Prototipado · Maquetación web","Portales, Sedes electrónicas, Intranets, Aplicaciones de gestión, Kioskos","2006–2020",0,"Más de cien proyectos para 59 clientes de todos los niveles de la administración (estatal, autonómica, foral y local) y empresas de referencia: portales institucionales, sedes electrónicas, intranets y aplicaciones de gestión en escritorio, móvil y kiosko. Incluye la campaña de la renta de Álava y Bizkaia en todos sus canales, una comparativa de sedes electrónicas y la iteración sobre datos complejos para la AEMPS.","serikat-trayectoria-2006-2022",6],
 ["GaraGeo · App de aparcamiento P2P","Product Management & Tech Lead","TFM · Máster en Producto Digital (UNIR)","UX/UI Designer · Equipo de producto","Product discovery, TAM/SAM/SOM, Business model, Go-to-market, North Star Metric, Prototipo funcional","2025",1,"Trabajo Fin de Máster en Producto Digital (UNIR). GaraGeo es una app colaborativa que permite a conductores urbanos reservar por horas plazas de aparcamiento privadas infrautilizadas, y a sus propietarios rentabilizarlas de forma segura y flexible. El proyecto recorre todo el ciclo de producto: discovery del problema, dimensionamiento del mercado (TAM, SAM y SOM), análisis competitivo, buyer personas de conductores y propietarios, modelo de negocio por comisión, validación de la idea, estrategia go-to-market con North Star Metric y funnel, roadmap y un prototipo funcional de la app.","garageo",5],

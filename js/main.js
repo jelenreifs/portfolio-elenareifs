@@ -36,9 +36,38 @@ document.getElementById("dl").innerHTML=`<dt>Cliente</dt><dd>${esc(p.cli)}</dd><
 if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")});
 document.getElementById("dx").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
-document.getElementById("copy").addEventListener("click",async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText("jelenreifs@gmail.com");b.textContent="Email copiado"}catch(_){b.textContent="jelenreifs@gmail.com"}});
+document.getElementById("copy").addEventListener("click",async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(mail);b.textContent="Email copiado"}catch(_){b.textContent=mail}});
 try{const s=localStorage.getItem("er-cat");if(s&&(s==="all"||P.some(p=>p.cat===s)))cur=s}catch(_){}
 drawChips();draw();
+// Contenido fijo desde Notion (data/content.js). Sin window.CONTENT se queda el HTML tal cual (respaldo)
+const C=window.CONTENT;
+let mail="jelenreifs@gmail.com";
+if(C){
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+const T=C.textos||{};
+document.querySelectorAll("[data-content]").forEach(e=>{const k=e.dataset.content,v=T[k];if(!v)return;e.innerHTML=md(v);
+if(k==="contacto.email"){mail=v;e.href="mailto:"+v}
+if(k==="contacto.linkedin")e.href=/^https?:/.test(v)?v:"https://"+v});
+// Sustituye la lista de un contenedor solo si Notion trae datos
+const fill=(id,html,keep)=>{const el=document.getElementById(id);if(!el||!html)return;el.querySelectorAll(keep||":scope > *").forEach(n=>n.remove());el.insertAdjacentHTML("beforeend",html)};
+const num=(g)=>{const o=[];for(let i=1;T[g+"."+i];i++)o.push(i);return o};
+const steps=g=>num(g).map(i=>`<li><div><h3>${md(C.titulos?.[g+"."+i]||"")}</h3><p>${md(T[g+"."+i])}</p></div></li>`).join("");
+fill("cifras",(C.cifras||[]).map(c=>`<div class="kpi"><b>${esc(c.valor)}</b><span>${md(c.texto)}</span></div>`).join(""));
+fill("aporto",steps("aporto"));
+fill("trabajo",steps("trabajo"));
+fill("experiencia-lista",(C.experiencia||[]).map(j=>{const co=[j.empresa,j.lugar].filter(Boolean).join(" · ");
+return `<article class="job"><time>${esc(j.periodo)}</time><div><h3>${esc(j.puesto)}</h3>${co?`<span class="co">${esc(co)}</span>`:""}${j.logros?.length?`<ul>${j.logros.map(l=>`<li>${md(l)}</li>`).join("")}</ul>`:""}</div></article>`}).join(""),":scope > .job");
+// Formación: Estado ("En curso") o Año; Horas y Detalle si existen. Titulación se muestra al final de Estudios
+const F=C.formacion||{};
+const hrs=h=>/^\d+([.,]\d+)?$/.test(h)?h+" h":h;
+const fj=(x,t)=>{const co=[x.centro,x.horas&&hrs(x.horas),x.detalle].filter(Boolean).join(" · ");
+return `<article class="job"><time>${esc(/en curso/i.test(x.estado)?x.estado:x.anio||x.estado||t||"")}</time><div><h3>${esc(x.titulo)}</h3>${co?`<span class="co">${esc(co)}</span>`:""}</div></article>`};
+const grp=(n,l,t)=>l?.length?`<h3 class="grp">${esc(n)}</h3>`+l.map(x=>fj(x,t)).join(""):"";
+const est=[...(F["Estudios"]||[]),...(F["Titulación"]||[]).map(x=>({...x,_t:1}))];
+fill("formacion-lista",grp("Inteligencia artificial",F["Inteligencia artificial"])+(est.length?`<h3 class="grp">Estudios</h3>`+est.map(x=>fj(x,x._t?"Titulación":"")).join(""):""),":scope > .job,:scope > .grp");
+fill("certificaciones",(F["Certificación"]||[]).map(x=>{const s=[x.centro,x.horas&&hrs(x.horas),x.detalle].filter(Boolean).join(" · ");return `<li>${esc(x.titulo)}${s?`<small>${esc(s)}</small>`:""}</li>`}).join(""));
+fill("stack",(T.stack||"").split(",").map(s=>s.trim()).filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join(""));
+}
 // Datos en vivo desde Notion a través de Supabase (si hay URL configurada)
 const url=window.PORTFOLIO_CONFIG?.projectsUrl;
 if(url){fetch(url).then(r=>r.ok?r.json():Promise.reject(r.status)).then(rows=>{
