@@ -1,7 +1,7 @@
 // Contenido fijo de la web. Lo genera scripts/sync-notion.mjs desde las bases "Textos web", "Experiencia" y "Formación" de Notion.
-// Última sincronización: 6/12/2026, 9:28:29
+// Última sincronización: 6/12/2026, 10:39:58
 window.CONTENT={
- "sincronizado": "2026-12-06T08:28:29.276Z",
+ "sincronizado": "2026-12-06T09:39:58.924Z",
  "textos": {
   "aporto.intro": "Orquesto el equilibrio entre la viabilidad técnica, la necesidad del usuario y el objetivo de negocio.",
   "trabajo.intro": "Un proceso que lleva una idea desde la auditoría inicial hasta un producto medido y en mejora continua.",
@@ -28,7 +28,7 @@ window.CONTENT={
   "trabajo.4": "Prototipado bajo WCAG, validación de la viabilidad técnica y coordinación entre diseño y desarrollo.",
   "aporto.4": "Sistemas visuales coherentes entre soportes digitales y físicos.",
   "hero.lead": "Diseño estratégico y tecnología para marcas que escalan. Más de 20 años uniendo Bellas Artes, desarrollo front-end y gestión de producto.",
-  "sobre.p3": "Me especializo en accesibilidad y en servicios digitales para el sector privado y las Administraciones Públicas. Máster en Product Management (UNIR, 9,52) y especialista en Inteligencia Artificial, con más de 100 horas de formación práctica reciente en IA, automatización y programación. Ahora me formo en Kinetik como consultora para implantar IA y automatizaciones en empresas, y curso Technical Fundamentals of AI en VASS University.",
+  "sobre.p3": "Me especializo en accesibilidad y en servicios digitales para el sector privado y las Administraciones Públicas. Tengo un Máster en Product Management (UNIR, 9,52) y más de 100 horas de formación práctica reciente en IA, automatización y programación. Ahora me formo en Kinetik como consultora para implantar IA y automatizaciones en empresas, y curso Technical Fundamentals of AI en VASS University.",
   "busco.idiomas": "Español nativo · Euskera C1 · Inglés B2",
   "contacto.linkedin": "linkedin.com/in/elena-reifs",
   "aporto.5": "Implantación de IA generativa, agentes y flujos automatizados con criterio de producto.",
@@ -105,8 +105,8 @@ window.CONTENT={
   "Inteligencia artificial": [
    {
     "titulo": "Consultoría de Implantación de IA y Automatizaciones en empresas",
-    "centro": "Kinetik",
-    "anio": "",
+    "centro": "Kynetik",
+    "anio": "2026",
     "horas": "",
     "estado": "En curso",
     "detalle": ""
@@ -114,17 +114,9 @@ window.CONTENT={
    {
     "titulo": "Technical Fundamentals of AI",
     "centro": "VASS University",
-    "anio": "",
+    "anio": "2026",
     "horas": "",
     "estado": "En curso",
-    "detalle": ""
-   },
-   {
-    "titulo": "Especialista en Inteligencia Artificial",
-    "centro": "",
-    "anio": "",
-    "horas": "",
-    "estado": "Finalizado",
     "detalle": ""
    },
    {
@@ -312,7 +304,7 @@ window.CONTENT={
    {
     "titulo": "Design Thinking Professional Certificate",
     "centro": "CertiProf",
-    "anio": "",
+    "anio": "2024",
     "horas": "",
     "estado": "Finalizado",
     "detalle": ""
@@ -320,7 +312,7 @@ window.CONTENT={
    {
     "titulo": "Google Analytics 4 · Hotjar Foundations",
     "centro": "Google · Hotjar",
-    "anio": "",
+    "anio": "2026",
     "horas": "",
     "estado": "Finalizado",
     "detalle": ""
@@ -328,7 +320,7 @@ window.CONTENT={
    {
     "titulo": "HubSpot Academy",
     "centro": "HubSpot",
-    "anio": "",
+    "anio": "2026",
     "horas": "",
     "estado": "Finalizado",
     "detalle": "Inbound, contenidos, marketing digital y ventas"
@@ -336,7 +328,7 @@ window.CONTENT={
    {
     "titulo": "Notion Essentials",
     "centro": "Notion Academy",
-    "anio": "",
+    "anio": "2025",
     "horas": "",
     "estado": "Finalizado",
     "detalle": ""

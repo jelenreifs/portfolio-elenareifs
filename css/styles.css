@@ -62,7 +62,7 @@ h3{font-size:15px;font-weight:700;line-height:1.35}
 .hero{padding-top:clamp(40px,6vw,96px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
 .hero h1{font-weight:var(--heavy);text-transform:uppercase;font-size:clamp(56px,9vw,128px);line-height:.9;letter-spacing:-.02em;margin-bottom:28px}
-.hero h1 span{display:block;font-weight:var(--thin);text-transform:lowercase;letter-spacing:.01em}
+.hero h1 span{display:block;font-weight:var(--thin);text-transform:none;letter-spacing:.01em}
 .roles{font-weight:700;font-size:13px;margin:0 0 6px}
 .hero .sub{color:var(--soft);max-width:46ch;margin-bottom:28px}
 .open{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:26px}
@@ -79,7 +79,6 @@ h3{font-size:15px;font-weight:700;line-height:1.35}
 .ph{position:absolute;background:var(--block2) center/cover no-repeat;display:grid;place-items:center;overflow:hidden}
 .ph em{font-style:normal;font-weight:var(--thin);font-size:clamp(40px,6vw,80px);color:color-mix(in srgb,var(--ink) 25%,transparent)}
 .ph.big{inset:10% 0 10% 30%;background-image:url(../img/portada/portada-grande-C.webp);background-size:cover;background-position:center}
-.ph.small{left:6%;bottom:4%;width:30%;aspect-ratio:3/4;background-image:url(../img/portada/portada-pequena-B.webp);background-size:cover;background-position:center;box-shadow:0 0 0 8px var(--bg)}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.collage{max-width:460px}}
 
 /* ---------- 6. Cifras ---------- */

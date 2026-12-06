@@ -100,6 +100,17 @@ window.PROJECT_IMAGES={
   "04-sugerencia-del-dia.webp",
   "05-sugerencias-empleados.webp"
  ],
+ "serikat-aemps": [
+  "01-aemps-medicamentos.webp",
+  "02-buscador-y-resultados.webp",
+  "03-ficha-variantes.webp",
+  "04-estadisticas-responsive.webp"
+ ],
+ "serikat-aesa": [
+  "01-aesa-sede-y-portal.webp",
+  "02-sede-electronica.webp",
+  "03-portal-del-empleado.webp"
+ ],
  "serikat-carpeta-ciudadana-donostia": [
   "01-mi-carpeta-portada.webp",
   "02-arquitectura-navegacion.webp",
@@ -134,6 +145,12 @@ window.PROJECT_IMAGES={
   "02-escritorio.webp",
   "03-movil.webp"
  ],
+ "serikat-ministerios": [
+  "01-ministerios.webp",
+  "02-confederacion-segura.webp",
+  "03-confederacion-duero.webp",
+  "04-aemps-sanidad.webp"
+ ],
  "serikat-nymiz-anonimizacion": [
   "01-nymiz-portada.webp",
   "02-onboarding-alta.webp",
@@ -147,6 +164,18 @@ window.PROJECT_IMAGES={
   "04-sedes-electronicas.webp",
   "05-aemps-iteraciones.webp",
   "06-archivo-mosaico.webp"
+ ],
+ "serikat-tubos-reunidos": [
+  "01-tubos-reunidos-tdr.webp",
+  "02-gestion-certificados.webp",
+  "03-tdr-listados-y-edicion.webp",
+  "04-configuracion.webp"
+ ],
+ "serikat-turismo": [
+  "01-portales-turismo.webp",
+  "02-san-sebastian-region.webp",
+  "03-bilbao-turismo.webp",
+  "04-mybilbaobizkaia.webp"
  ],
  "serva-extincion": [
   "01-logotipo.webp",
