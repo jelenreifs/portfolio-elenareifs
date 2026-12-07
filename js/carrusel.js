@@ -11,7 +11,7 @@ window.carrusel=(title,s)=>{s=s||slug(title);const g=fromFolder(title,s)||GAL[s]
 const many=g.length>1;
 return `<div class="gal" role="group" aria-roledescription="galería" aria-label="Imágenes del proyecto" data-n="${g.length}" data-i="0">
 <div class="gal-stage"><img class="gal-main" src="${g[0][0]}" alt="${esc(g[0][1])}">${many?`<button type="button" class="gal-b prev" data-d="-1" aria-label="Imagen anterior">←</button><button type="button" class="gal-b next" data-d="1" aria-label="Imagen siguiente">→</button>`:""}</div>
-${many?`<div class="gal-bar"><span class="gal-n" aria-live="polite">1 / ${g.length}</span></div><div class="gal-th">${g.map((x,i)=>`<button type="button" class="gal-t" data-i="${i}" aria-label="Ver imagen ${i+1}: ${esc(x[1])}" aria-current="${i===0}"><img src="${x[0]}" alt="" loading="lazy"></button>`).join("")}</div>`:""}
+${many?`<div class="gal-bar"><span class="gal-n" aria-live="polite">1 / ${g.length}</span></div><div class="gal-th">${g.map((x,i)=>`<button type="button" class="gal-t" data-i="${i}" aria-label="Ver imagen ${i+1}: ${esc(x[1])}" aria-current="${i===0}"><img src="${x[0]}" alt="${esc(x[1])}" loading="lazy"></button>`).join("")}</div>`:""}
 <script type="application/json" class="gal-data">${JSON.stringify(g).replace(/</g,"\\u003c")}<\/script></div>`};
 const dart=document.getElementById("dart"),dlg=document.getElementById("dlg");
 if(dart){

@@ -52,7 +52,8 @@ Deno.serve(async (req) => {
         // Descripción vacía: el navegador conserva la de data/projects.js
         row: [name, cat, text(p["Cliente"]), text(p["Rol"]), text(p["Stack"]), text(p["Año"]),
           p["Destacado"]?.checkbox ? 1 : 0, text(p["Descripción"]),
-          text(p["Slug"]) || slugify(name), p["Imágenes"]?.number ?? 0],
+          text(p["Slug"]) || slugify(name), p["Imágenes"]?.number ?? 0,
+          p["Tipo"]?.select?.name || "", (p["También en"]?.multi_select ?? []).map((s: any) => s.name)],
       });
     }
     cursor = json.has_more ? json.next_cursor : undefined;

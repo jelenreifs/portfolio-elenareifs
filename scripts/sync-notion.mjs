@@ -25,11 +25,15 @@ if (existsSync(imgRoot)) {
     if (files.length) images[d.name] = files;
   }
 }
+// Fotos sueltas img/proyectos/<slug>.jpg (proyectos sin carpeta)
+const sueltas = existsSync(imgRoot)
+  ? readdirSync(imgRoot).filter((f) => f.endsWith(".jpg")).map((f) => f.slice(0, -4)).sort() : [];
 mkdirSync(join(root, "data"), { recursive: true });
 writeFileSync(join(root, "data", "images.js"),
   "// Fotos de cada proyecto. Lo genera scripts/sync-notion.mjs recorriendo img/proyectos/<slug>/\n" +
   "// El primer archivo es la portada; todos forman la galería de la ficha.\n" +
-  "window.PROJECT_IMAGES=" + JSON.stringify(images, null, 1) + ";\n");
+  "window.PROJECT_IMAGES=" + JSON.stringify(images, null, 1) + ";\n" +
+  "window.PROJECT_SINGLE=" + JSON.stringify(sueltas) + ";\n");
 const nImgs = Object.values(images).reduce((n, l) => n + l.length, 0);
 console.log(`✔ ${Object.keys(images).length} carpetas con ${nImgs} imágenes en data/images.js`);
 
@@ -81,7 +85,8 @@ do {
       order: typeof order === "number" ? order : null,
       n: rows.length,
       row: [name, cat, text(p["Cliente"]), text(p["Rol"]), text(p["Stack"]), text(p["Año"]),
-        p["Destacado"]?.checkbox ? 1 : 0, desc, text(p["Slug"]) || slugify(name), p["Imágenes"]?.number ?? 0],
+        p["Destacado"]?.checkbox ? 1 : 0, desc, text(p["Slug"]) || slugify(name), p["Imágenes"]?.number ?? 0,
+        p["Tipo"]?.select?.name || "", (p["También en"]?.multi_select || []).map((s) => s.name)],
     });
   }
   cursor = json.has_more ? json.next_cursor : undefined;
@@ -96,7 +101,8 @@ rows.sort((a, b) => {
 
 const out =
   '// Proyectos del portfolio. Lo genera scripts/sync-notion.mjs desde la base "Projects" de Notion.\n' +
-  "// Formato de cada fila: [Proyecto, Categoría, Cliente, Rol, Stack, Año, Destacado(1/0), Descripción, Slug, Imágenes]\n" +
+  "// Formato de cada fila: [Proyecto, Categoría, Cliente, Rol, Stack, Año, Destacado(1/0), Descripción, Slug, Imágenes, Tipo, También en[]]\n" +
+  '// Tipo: "Proyecto de empresa" | "Caso formativo" | "Propuesta a empresa real" | ""\n' +
   "// Fotos en img/proyectos/<slug>/ (01-… es la portada; Imágenes = total de la galería)\n" +
   "// Última sincronización: " + new Date().toLocaleString("es-ES") + "\n" +
   "window.PROJECTS_SYNCED=" + JSON.stringify(new Date().toISOString()) + ";\n" +
@@ -173,10 +179,12 @@ await (async () => {
       puesto: val(p["Puesto"]), empresa: val(p["Empresa"]), lugar: val(p["Lugar"]), periodo: val(p["Periodo"]),
       logros: String(val(p["Logros"])).split(/\r?\n/).map((l) => l.replace(/^\s*[-•*]\s*/, "").trim()).filter(Boolean),
     })).filter((e) => e.puesto);
-    const formacion = { "Inteligencia artificial": [], "Estudios": [], "Titulación": [], "Certificación": [] };
+    const GRUPOS = ["IA y automatización", "Marketing digital y analítica", "Producto y metodologías", "Diseño · UX y desarrollo", "Estudios base", "Certificación"];
+    const formacion = Object.fromEntries(GRUPOS.map((g) => [g, []]));
     for (const p of formRows) {
       const tipo = val(p["Tipo"]), titulo = val(p["Título"]);
       if (!titulo) continue;
+      if (!GRUPOS.includes(tipo)) console.warn(`⚠ Formación "${titulo}": Tipo no reconocido ("${tipo}")`);
       (formacion[tipo] ||= []).push({ titulo, centro: val(p["Centro"]), anio: String(val(p["Año"])), horas: String(val(p["Horas"])), estado: val(p["Estado"]), detalle: val(p["Detalle"]) });
     }
 

@@ -213,3 +213,4 @@ window.PROJECT_IMAGES={
   "05-web.webp"
  ]
 };
+window.PROJECT_SINGLE=["papeleria-editorial-eventos-bodas"];
