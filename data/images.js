@@ -1,6 +1,12 @@
 // Fotos de cada proyecto. Lo genera scripts/sync-notion.mjs recorriendo img/proyectos/<slug>/
 // El primer archivo es la portada; todos forman la galería de la ficha.
 window.PROJECT_IMAGES={
+ "abogado-diablo": [
+  "01-abogado-del-diablo-app.webp",
+  "02-mvp-flujo.webp",
+  "03-arquitectura.webp",
+  "04-hoja-de-ruta.webp"
+ ],
  "bar-geltoki": [
   "01-logotipo-la-baldosita.webp",
   "02-logotipo-versiones.webp",
@@ -114,6 +120,12 @@ window.PROJECT_IMAGES={
   "02-mi-papel.webp",
   "03-del-requisito-al-despliegue.webp"
  ],
+ "plataforma-influencer-b2b": [
+  "01-plataforma-bmc.webp",
+  "02-publicos-y-cliente-ideal.webp",
+  "03-competencia-y-dafo.webp",
+  "04-propuesta-de-producto.webp"
+ ],
  "restaurante-aitxiar": [
   "01-logotipo.webp",
   "02-carta-bocadillos.webp",
@@ -164,6 +176,18 @@ window.PROJECT_IMAGES={
   "03-erne-monitorizacion.webp",
   "04-responsive.webp"
  ],
+ "serikat-imq-igualatorio-navarra": [
+  "01-igualatorio-navarra-portada.webp",
+  "02-flujo-propuesta-comercial.webp",
+  "03-acceso-y-cuadro-de-mando.webp",
+  "04-responsive.webp"
+ ],
+ "serikat-imq-igurco-erne": [
+  "01-erne-portada.webp",
+  "02-alertas.webp",
+  "03-seguimiento-residente.webp",
+  "04-historico-y-dispositivos.webp"
+ ],
  "serikat-inspecciones-turismo-ejie": [
   "01-inspecciones-portada.webp",
   "02-flujo-inspeccion.webp"
@@ -184,6 +208,18 @@ window.PROJECT_IMAGES={
   "02-onboarding-alta.webp",
   "03-proceso-anonimizacion.webp",
   "04-configuracion-y-cuenta.webp"
+ ],
+ "serikat-renta-araba": [
+  "01-renta-araba-canales.webp",
+  "02-programa-y-simulador.webp",
+  "03-web-campanas.webp",
+  "04-kiosko-y-envio.webp"
+ ],
+ "serikat-renta-bizkaia": [
+  "01-renta-bizkaia-canales.webp",
+  "02-app-renta.webp",
+  "03-sede-electronica.webp",
+  "04-totem-cita-previa.webp"
  ],
  "serikat-trayectoria-2006-2022": [
   "01-mapa-de-experiencia.webp",

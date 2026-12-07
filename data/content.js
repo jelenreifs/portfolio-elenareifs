@@ -1,7 +1,7 @@
 // Contenido fijo de la web. Lo genera scripts/sync-notion.mjs desde las bases "Textos web", "Experiencia" y "Formación" de Notion.
-// Última sincronización: 7/12/2026, 14:10:05
+// Última sincronización: 7/12/2026, 15:35:41
 window.CONTENT={
- "sincronizado": "2026-12-07T13:10:05.379Z",
+ "sincronizado": "2026-12-07T14:35:41.038Z",
  "textos": {
   "aporto.intro": "Orquesto el equilibrio entre la viabilidad técnica, la necesidad del usuario y el objetivo de negocio.",
   "trabajo.intro": "Un proceso que lleva una idea desde la auditoría inicial hasta un producto medido y en mejora continua.",
@@ -18,7 +18,7 @@ window.CONTENT={
   "aporto.2": "Desarrollo front-end real para un puente auténtico entre negocio e ingeniería.",
   "trabajo.2": "Entrevistas, encuestas y auditorías UX para validar hipótesis con datos cualitativos y cuantitativos.",
   "contacto.texto": "Busco un puesto de producto o liderazgo técnico, o proyectos de consultoría en automatización e IA donde el diseño y la tecnología tengan impacto real en el negocio y en las personas.",
-  "sobre.p1": "Soy diseñadora UX/UI y de producto, con base en Bellas Artes: entiendo el color, la composición y la tipografía como herramientas de comunicación estratégica, y la marca como la suma de cada interacción que alguien tiene con un producto.",
+  "sobre.p1": "Soy diseñadora UX/UI y de producto. Mi base es la licenciatura en Bellas Artes, que me enseñó a usar el color, la composición y la tipografía como herramientas de comunicación estratégica. La completé con dos posgrados, en Diseño de Experiencia de Usuario (UX) y en Desarrollo de Aplicaciones Web, y entiendo la marca como la suma de cada interacción que alguien tiene con un producto.",
   "hero.rol": "Technical Lead · Producto digital · UX/UI · IA y automatización aplicada",
   "busco.equipo": "Con foco en accesibilidad y calidad de producto",
   "clientes": "Aena, Inditex, Cellnex, Iberia, CAF, Iberdrola, Gobierno Vasco, Puerto de Bilbao, Diputación Foral de Bizkaia, Diputación Foral de Gipuzkoa, AEMPS, AESA, Tubos Reunidos, IMQ",
@@ -26,14 +26,14 @@ window.CONTENT={
   "aporto.3": "Investigación centrada en las personas, usabilidad y accesibilidad (WCAG).",
   "trabajo.3": "Un sistema de diseño coherente y una arquitectura de información clara.",
   "busco.lugar": "Bilbao · remoto o híbrido",
-  "sobre.p2": "Mi perfil es híbrido. Empecé en diseño, evolucioné al desarrollo front-end (HTML, CSS, JavaScript, TypeScript, React, Angular) y, en los últimos años, he sido Technical Lead en NTT DATA: nexo entre negocio, producto, diseño e ingeniería en cuentas como Aena, Inditex, Cellnex, Iberia y CAF.",
+  "sobre.p2": "Mi perfil es híbrido. Durante más de veinte años en Serikat y Erhardt Serikat pasé del diseño al desarrollo front-end (HTML, CSS, JavaScript, TypeScript, React, Angular), en proyectos para empresas de distintos sectores, principalmente instituciones y organismos públicos y empresas industriales. Después fui Technical Lead en NTT DATA, como nexo entre negocio, producto, diseño e ingeniería en grandes cuentas del sector industrial.",
   "contacto.telefono": "+34 607 426 291",
   "aporto.4": "Formación práctica y prototipos con IA generativa, agentes y automatizaciones (n8n, Power Automate, Make), siempre desde el problema de negocio y la persona usuaria. Incluye formación en las obligaciones del Reglamento europeo de IA (transparencia, art. 50).",
   "trabajo.4": "Prototipado bajo WCAG, validación de la viabilidad técnica y coordinación entre diseño y desarrollo.",
   "hero.lead": "Más de 20 años entre diseño, desarrollo front-end y producto. Los últimos, liderando técnicamente proyectos de transformación digital en consultora; ahora, formándome en automatización de procesos, marketing digital e IA aplicada a empresas.",
-  "sobre.p3": "Esa etapa me llevó a lo que más me interesa: decidir qué se construye y por qué. Por eso cursé el Máster en Product Management (UNIR, 9,52) y, desde 2025, me he formado en marketing digital y analítica, automatización de procesos (n8n, Power Automate, Make) e IA generativa: un bootcamp de 490 h en Marketing Digital & IA y talleres prácticos de desarrollo asistido por IA y de AI Act.",
+  "sobre.p3": "Esa etapa me llevó a lo que más me interesa: decidir qué se construye y por qué. Por eso cursé el Máster en Product Management y, desde 2025, me he formado en marketing digital y analítica, automatización de procesos (n8n, Power Automate, Make) e IA generativa: un bootcamp de 490 h en Marketing Digital & IA y talleres prácticos de desarrollo asistido por IA y de AI Act.",
   "busco.idiomas": "Español nativo · Euskera C1 · Inglés B2",
-  "sobre.p4": "Ahora curso en Kynetik consultoría de implantación de IA y automatizaciones en empresas y termino Technical Fundamentals of AI en VASS University. Busco un puesto de producto o liderazgo técnico, o proyectos de consultoría, donde aplicarlo con criterio de usuario, accesibilidad y negocio.",
+  "sobre.p4": "Ahora me especializo en consultoría de implantación de IA y automatizaciones en empresas y termino una formación en fundamentos técnicos de IA. Busco un puesto de producto o liderazgo técnico, o proyectos de consultoría, donde aplicarlo con criterio de usuario, accesibilidad y negocio.",
   "contacto.linkedin": "linkedin.com/in/elena-reifs",
   "trabajo.5": "Despliegue en cultura Agile, medición y mejora continua.",
   "aporto.5": "Sistemas visuales coherentes entre soportes digitales y físicos.",
@@ -61,8 +61,16 @@ window.CONTENT={
    "texto": "años como Technical Lead en consultora"
   },
   {
-   "valor": "490 h",
-   "texto": "de bootcamp en Marketing Digital & IA"
+   "valor": "6",
+   "texto": "años liderando equipos y proyectos"
+  },
+  {
+   "valor": "Máster",
+   "texto": "en Product Management y Agile Project Management (Scrum)"
+  },
+  {
+   "valor": "+600 h",
+   "texto": "de formación en marketing digital, IA y automatización"
   },
   {
    "valor": "+200 h",
