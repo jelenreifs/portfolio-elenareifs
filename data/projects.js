@@ -2,8 +2,8 @@
 // Formato de cada fila: [Proyecto, Categoría, Cliente, Rol, Stack, Año, Destacado(1/0), Descripción, Slug, Imágenes, Tipo, También en[]]
 // Tipo: "Proyecto de empresa" | "Caso formativo" | "Propuesta a empresa real" | ""
 // Fotos en img/proyectos/<slug>/ (01-… es la portada; Imágenes = total de la galería)
-// Última sincronización: 7/12/2026, 15:35:40
-window.PROJECTS_SYNCED="2026-12-07T14:35:40.126Z";
+// Última sincronización: 7/12/2026, 16:08:40
+window.PROJECTS_SYNCED="2026-12-07T15:08:40.357Z";
 window.PROJECTS_RAW=[
 ["Technical Lead en NTT DATA","Technical Lead y producto","NTT DATA · Aena, Inditex, Cellnex, CAF, Iberia","Technical Lead","Liderazgo de equipos, Scrum, Jira, Confluence, Azure DevOps, Angular, React, JavaScript","2022–2025",1,"Tres años como Technical Lead en la práctica de consultoría tecnológica de NTT DATA, con varias cuentas a la vez. Mi papel era ser el nexo entre negocio, producto, diseño e ingeniería: analizar los requisitos con el cliente, convertirlos en soluciones viables, coordinar a los equipos de desarrollo en Scrum y validar cada entrega hasta su despliegue. Además, acompañé a las personas de mi equipo en su formación, su desarrollo profesional y su plan de carrera.","ntt-data-technical-lead",3,"Proyecto de empresa",[]],
 ["Trayectoria Serikat 2006–2020","UX/UI y accesibilidad","Serikat Consultoría Informática","UX/UI · Research · Prototipado · Maquetación web","Portales, Sedes electrónicas, Intranets, Aplicaciones de gestión, Kioskos","2006–2020",0,"Más de cien proyectos para 59 clientes de todos los niveles de la administración (estatal, autonómica, foral y local) y empresas de referencia: portales institucionales, sedes electrónicas, intranets y aplicaciones de gestión en escritorio, móvil y kiosko. Incluye la campaña de la renta de Álava y Bizkaia en todos sus canales, una comparativa de sedes electrónicas y la iteración sobre datos complejos para la AEMPS.","serikat-trayectoria-2006-2022",6,"Proyecto de empresa",[]],

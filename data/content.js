@@ -1,7 +1,7 @@
 // Contenido fijo de la web. Lo genera scripts/sync-notion.mjs desde las bases "Textos web", "Experiencia" y "Formación" de Notion.
-// Última sincronización: 7/12/2026, 15:35:41
+// Última sincronización: 7/12/2026, 16:08:42
 window.CONTENT={
- "sincronizado": "2026-12-07T14:35:41.038Z",
+ "sincronizado": "2026-12-07T15:08:42.140Z",
  "textos": {
   "aporto.intro": "Orquesto el equilibrio entre la viabilidad técnica, la necesidad del usuario y el objetivo de negocio.",
   "trabajo.intro": "Un proceso que lleva una idea desde la auditoría inicial hasta un producto medido y en mejora continua.",
@@ -21,7 +21,7 @@ window.CONTENT={
   "sobre.p1": "Soy diseñadora UX/UI y de producto. Mi base es la licenciatura en Bellas Artes, que me enseñó a usar el color, la composición y la tipografía como herramientas de comunicación estratégica. La completé con dos posgrados, en Diseño de Experiencia de Usuario (UX) y en Desarrollo de Aplicaciones Web, y entiendo la marca como la suma de cada interacción que alguien tiene con un producto.",
   "hero.rol": "Technical Lead · Producto digital · UX/UI · IA y automatización aplicada",
   "busco.equipo": "Con foco en accesibilidad y calidad de producto",
-  "clientes": "Aena, Inditex, Cellnex, Iberia, CAF, Iberdrola, Gobierno Vasco, Puerto de Bilbao, Diputación Foral de Bizkaia, Diputación Foral de Gipuzkoa, AEMPS, AESA, Tubos Reunidos, IMQ",
+  "clientes": "Aena, Inditex, Cellnex, Iberia, CAF, Iberdrola, Gestamp, Tubos Reunidos, Ormazabal, Ulma, Vidrala, Gobierno Vasco, EJIE, Diputación Foral de Bizkaia, Diputación Foral de Gipuzkoa, IZFE, Ministerios de la Administración Pública, AEMPS, AESA, Puerto de Bilbao, Puerto de Pasajes, EMT-AMB, Visesa, Surne, IMQ, Nymiz",
   "contacto.email": "jelenreifs@gmail.com",
   "aporto.3": "Investigación centrada en las personas, usabilidad y accesibilidad (WCAG).",
   "trabajo.3": "Un sistema de diseño coherente y una arquitectura de información clara.",
@@ -65,8 +65,8 @@ window.CONTENT={
    "texto": "años liderando equipos y proyectos"
   },
   {
-   "valor": "Máster",
-   "texto": "en Product Management y Agile Project Management (Scrum)"
+   "valor": "3",
+   "texto": "años en Product Management: máster, especialización y proyectos"
   },
   {
    "valor": "+600 h",

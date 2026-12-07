@@ -36,12 +36,6 @@ window.PROJECT_IMAGES={
   "03-empatia-y-buyer-persona.webp",
   "04-customer-journey.webp"
  ],
- "egia-adi-revolution": [
-  "01-egia-bmc.webp",
-  "02-publicos-y-cliente-ideal.webp",
-  "03-competencia-y-dafo.webp",
-  "04-propuesta-de-producto.webp"
- ],
  "equipamientos-sanitarios-bilbao": [
   "01-agile-portada.webp",
   "02-modelo-de-negocio.webp",
@@ -169,12 +163,6 @@ window.PROJECT_IMAGES={
   "02-registrar-labor-anotado.webp",
   "03-flujo-labores.webp",
   "04-unidades-de-cultivo.webp"
- ],
- "serikat-imq-gestion-y-monitorizacion": [
-  "01-imq-portada.webp",
-  "02-flujo-propuesta-comercial.webp",
-  "03-erne-monitorizacion.webp",
-  "04-responsive.webp"
  ],
  "serikat-imq-igualatorio-navarra": [
   "01-igualatorio-navarra-portada.webp",
